@@ -24,6 +24,30 @@
           "value": "此问题询问对任意有 $m$ 条边的三次图，能否只用最小的 $m$ 个正整数作标号，同时在每个顶点用标号和区分其关联边的所有子集。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph has an empty edge interval and no vertex checks. Disconnected cubic inputs share one interval over the entire edge set. The empty incident subset contributes the zero sum at each vertex.",
+        "correspondence": {
+          "conclusion": "For each such graph there exists one edge labeling using exactly the integers from one to the edge count. For every vertex the edge-label sum is injective on its incident-edge powerset.",
+          "correspondence": "SimpleGraph represents the simple undirected input. Its finite edge set determines the bound of Set.Icc. Set.BijOn constrains the label function on actual edges, and Set.InjOn expresses distinct sums on the coerced powerset of each incidence finset.",
+          "definitions": "A cubic graph has degree three at every vertex. An AR-graph carries an injective positive edge labeling into the interval from one through its edge count, with distinct sums for all subsets of each vertex's incident edges. Equal finite cardinalities make this labeling a bijection onto the interval.",
+          "hypotheses": "The input is any finite simple undirected graph whose vertex degrees are all three. The typeclass parameters supply a finite vertex enumeration and decisions for vertex equality and adjacency, which are available for the finite classical graphs of the source.",
+          "reviewer": "site-review-NtbQ_SPdCs3oBA1ZrutIDxPp13r33ZUP4CDA033OqEk",
+          "scope": "The target states the positive proposition asked in Section 7. Theorems 4.1 and 4.2 address Hamiltonian and spanning cycle-cover cases. Theorem 7.1 supplies AR-labelings with unrestricted positive labels. The paper separately proposes further graph classes, parametric bounds, and AR-index evaluations.",
+          "source_statement": "Section 7 on page 19 asks whether all cubic graphs are AR-graphs. Page 2 sets the graph convention and Definitions 1.1–1.3 fix AR rigidity, labeling, and graph membership. Section 4 defines cubic graphs on page 8."
+        },
+        "dependencies": "The frozen file imports Mathlib and opens BigOperators. SimpleGraph, Fintype, Set.BijOn, Finset.powerset and Set.InjOn express the statement directly. The source is the fixed preprint, with the later proof credited separately.",
+        "domains": "Vertices form a finite type, edges are its actual unordered adjacent pairs, and labels are natural numbers restricted to the inclusive positive interval. Incident subsets are finite sets of those edges.",
+        "evidence": {
+          "audit_sha256": "9acdefcc3c296c99e10fd7922d129a688709e9921a7d2dee7a3d8dde7821d9da",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d187932c44633d2c0125a62834d26ebedaf769795acce8ea20e72c11bb3f8a2"
+        },
+        "nonvacuity": "The source exhibits K4 as cubic with an AR-labeling in Figure 3 on page 9. Cubicity therefore has nonempty instances and the universal assertion has a substantive labeling obligation.",
+        "preparer": "site-publication-53e2c2feb4ee46ff967afb3154795c7587982b3a",
+        "reviewer": "site-review-NtbQ_SPdCs3oBA1ZrutIDxPp13r33ZUP4CDA033OqEk",
+        "source_sha256": "3e080d1c21e22ddeca0b15edbfcbc058809da09d243e5c30ce31f78eb788044e",
+        "target_digest": "27ff493a8a40117aaa2f015299fad1165292c0863d33cc0708d02399293093ff"
+      },
       "source": {
         "authors": [
           "Arun J Manattu",
@@ -35,7 +59,7 @@
         "revision": "53e2c2feb4ee46ff967afb3154795c7587982b3a",
         "sha256": "3e080d1c21e22ddeca0b15edbfcbc058809da09d243e5c30ce31f78eb788044e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "27ff493a8a40117aaa2f015299fad1165292c0863d33cc0708d02399293093ff"
     }
   }
