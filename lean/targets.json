@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-015801-3303-ManattuLakshmananCubicARGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be a finite simple undirected graph, with $m=|E|$. For $v\\in V$, let $E(v)$ be the set of edges incident with $v$. An AR-graph has a bijection $f:E\\to\\{1,\\ldots,m\\}$ for which the subset sums $\\sum_{e\\in S} f(e)$ are pairwise distinct as $S$ ranges over all subsets of $E(v)$, for every $v\\in V$.\n\nIs every cubic graph, meaning a graph with $\\deg_G(v)=3$ for every $v\\in V$, an AR-graph?",
+          "title": "Are all cubic graphs AR-graphs? (Manattu–Lakshmanan, §7)",
+          "value": "The question asks whether the $m$ smallest positive labels always suffice for a cubic graph with $m$ edges while distinguishing every subset of incident edges at each vertex by its sum."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 为有限简单无向图，$m=|E|$。对 $v\\in V$，记 $E(v)$ 为与 $v$ 关联的边集。如果存在双射 $f:E\\to\\{1,\\ldots,m\\}$，使得对每个 $v\\in V$，当 $S$ 遍历 $E(v)$ 的所有子集时，各个子集的标号和 $\\sum_{e\\in S} f(e)$ 两两不同，则称 $G$ 为 AR 图。\n\n是否每个三次图都是 AR 图？这里三次图指每个顶点 $v\\in V$ 都满足 $\\deg_G(v)=3$ 的图。",
+          "title": "Manattu–Lakshmanan 第 7 节问题：是否所有三次图都是 AR 图？",
+          "value": "此问题询问对任意有 $m$ 条边的三次图，能否只用最小的 $m$ 个正整数作标号，同时在每个顶点用标号和区分其关联边的所有子集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arun J Manattu",
+          "Aparna Lakshmanan S"
+        ],
+        "locator": "§7, “Concluding Remarks,” opening paragraph, printed and PDF p. 19. “whether all cubic graphs are AR-graphs is still an open question.”",
+        "path": "README.md",
+        "prior_credit": "Manattu and Lakshmanan posed the full cubic-graph question in §7. Their Theorems 4.1 and 4.2 establish the Hamiltonian and spanning cycle-cover cases.",
+        "revision": "53e2c2feb4ee46ff967afb3154795c7587982b3a",
+        "sha256": "3e080d1c21e22ddeca0b15edbfcbc058809da09d243e5c30ce31f78eb788044e"
+      },
+      "state": "preparing",
+      "target_digest": "27ff493a8a40117aaa2f015299fad1165292c0863d33cc0708d02399293093ff"
+    }
+  }
 }
