@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The graph binder permits the empty vertex type and graphs with multiple components. Degree three is tested on the given whole graph.",
+      "clause": "finite-simple-graph",
+      "conclusion": "The binder ranges over the source's finite simple undirected graphs, with the edge count taken from the entire input graph.",
+      "definitions": "SimpleGraph expresses symmetric, loopless adjacency and gives the edge set as unordered vertex pairs. The edge finset card is the integer m.",
+      "dependencies": "The same Lean SimpleGraph supplies adjacency, degree, finite edges, and incident edges, keeping the objects in the clause tied to the input.",
+      "hypotheses": "Fintype supplies finiteness. DecidableEq and DecidableRel supply decisions of equality and adjacency for the finite constructions.",
+      "nonvacuity": "The complete graph on four vertices inhabits the graph domain and also satisfies the later degree condition.",
+      "quantifiers": "Every finite vertex type and every simple graph on that type are quantified before the cubicity hypothesis.",
+      "scope_and_credit": "The graph convention is the end of Section 1 on page 2 in the fixed Manattu–Lakshmanan preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree condition is vacuous on an empty vertex type. Edgeless graphs with vertices fail the degree condition, and disconnected cubic graphs satisfy it componentwise.",
+      "clause": "cubic-question",
+      "conclusion": "The implication asks for a labeling whenever the degree condition holds. Its positive conclusion is AR-graph membership as developed in the next two clauses.",
+      "definitions": "Degree counts neighbors, which are in bijection with incident edges in a simple undirected graph. The numeral three is an exact value.",
+      "dependencies": "The degree is measured in the input SimpleGraph. The implication depends on the graph and finite instances from the domain clause.",
+      "hypotheses": "Every vertex must have degree exactly three. The hypothesis has the same scope over disconnected inputs and puts no independent constraint on graph order.",
+      "nonvacuity": "K4, exhibited on page 9, gives a nonempty instance where each vertex has three neighbors and the labeling consequent is required.",
+      "quantifiers": "The assertion has a universal graph binder, a universal degree condition on its vertices, and an existential labeling for the selected graph.",
+      "scope_and_credit": "The cubic definition is at the start of Section 4 on page 8. The universal question is attributed to Manattu and Lakshmanan in Section 7 on page 19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero edges the interval from one through zero and the edge set are both empty. For a nonempty graph the surjectivity obligation includes both endpoints of the interval.",
+      "clause": "consecutive-edge-labels",
+      "conclusion": "Every actual edge gets one positive label and each integer in the interval occurs exactly once. Labels on nonedges have no effect.",
+      "definitions": "Set.Icc in the natural numbers is the inclusive interval from one through the finite edge count. Set.BijOn gives maps-to, injectivity and surjectivity.",
+      "dependencies": "The set of edges and the cardinality of the edge finset refer to the same graph. Sym2 is the ambient unordered-pair type, so restricting the function recovers the source labeling.",
+      "hypotheses": "Definitions 1.2 and 1.3 require injective labeling into the interval. Since the interval contains m elements and there are m edges, surjectivity follows.",
+      "nonvacuity": "The complete graph on four vertices has six edges and its source labeling in Figure 3 uses the six labels in this interval.",
+      "quantifiers": "The existential function is shared by all vertices of the selected graph. Bijection checks have domain the full edge set of that graph.",
+      "scope_and_credit": "The interval comes from Definition 1.3 on page 2. The positive but unrestricted labels in Theorem 7.1 on page 19 give a separate result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset belongs to each powerset and its sum is zero. Every nonempty subset has a positive sum because each of its labels is at least one.",
+      "clause": "incident-subset-sums",
+      "conclusion": "For two different incident subsets at a vertex, their sums differ. The source requires this independently at every vertex.",
+      "definitions": "The incidence finset contains the actual incident edges at the chosen vertex. Its powerset represents exactly all the subsets and the finite sum uses the corresponding edge labels.",
+      "dependencies": "The incidence finset and sum are built from the input graph and the globally chosen f. The sum takes values in the natural numbers as in the positive-label formulation.",
+      "hypotheses": "The edge-label bijection is part of the same existential witness. Membership in the powerset restricts the tested finite subsets to the given incidence set.",
+      "nonvacuity": "A cubic vertex has three incident edges and eight subsets. Its injectivity requirement therefore includes comparisons among nonempty subsets of different sizes.",
+      "quantifiers": "For each vertex, injectivity compares every pair of subsets in that vertex's incident-edge powerset using the same labeling.",
+      "scope_and_credit": "Page 2 Definitions 1.1 and 1.2 give the per-vertex distinct-sums condition and require it at every vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Even under a convention restricting the word cubic to nonempty graphs, adding the empty case imposes no further mathematical difficulty because the conclusion holds automatically.",
+      "clause": "boundary-cases",
+      "conclusion": "In the empty case existence follows from the empty bijection and the vacuous vertex condition. A disconnected cubic graph still needs a single bijection across all edges.",
+      "definitions": "A graph with no vertices has no edges, and disconnected graphs have a single union of their component edge sets for the labeling problem.",
+      "dependencies": "The empty interval is Set.Icc 1 0. For multiple components G.edgeFinset.card counts the total, and powersets remain local to their vertices.",
+      "hypotheses": "The frozen target imposes degree three at each existing vertex. The source definition of cubicity on page 8 has no connectedness condition.",
+      "nonvacuity": "Two disjoint copies of K4 satisfy cubicity and give a nonempty disconnected input. The universal statement also includes the single K4 shown in the paper.",
+      "quantifiers": "Universal graph quantification retains arbitrary finite vertex types. The degree check and separate subset-sum check both quantify over these vertices.",
+      "scope_and_credit": "The frozen README makes the empty and disconnected conventions explicit. The paper states the vertexwise definition and illustrates nonempty examples on page 9.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d187932c44633d2c0125a62834d26ebedaf769795acce8ea20e72c11bb3f8a2",
+  "repository": "lean4human/L4H-20261210-015801-3303-ManattuLakshmananCubicARGraphs",
+  "reviewer_operation": "site-review-NtbQ_SPdCs3oBA1ZrutIDxPp13r33ZUP4CDA033OqEk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full question in Section 7 on page 19 is determined by the finite simple undirected graph convention and Definitions 1.1–1.3 on page 2 together with the degree-three definition on page 8. The clauses cover the graph quantifier, degree hypothesis, existence of one bijection using exactly the positive interval of edge count, and distinct sums over the entire incident powerset at every vertex. The frozen assumptions preserve disconnected inputs and include the automatic empty-graph case. Theorems 4.1 and 4.2 treat special cubic cases, and Theorem 7.1 supplies unrestricted AR-labelings. The separate research directions concerning graph classes, bounds and AR-index evaluation carry their own scope.",
+  "source_digest": "3e080d1c21e22ddeca0b15edbfcbc058809da09d243e5c30ce31f78eb788044e",
+  "target_id": "proposition"
+}
